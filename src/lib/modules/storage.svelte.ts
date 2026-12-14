@@ -1,8 +1,5 @@
 import * as D from 'devalue';
-import {
-  compressString,
-  decompressString,
-} from '@tktb-tess/util-fns/compression';
+import { compressString, decompressString } from '@tktb-tess/util-fns/compression';
 import { onMount } from 'svelte';
 
 export type StorageType = 'localStorage' | 'sessionStorage';

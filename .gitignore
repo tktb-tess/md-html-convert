@@ -27,3 +27,4 @@ dist-ssr
 .arc
 .wrangler/
 .rxv/
+.cloudflare/
