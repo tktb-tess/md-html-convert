@@ -9,15 +9,15 @@
     "#style/*": "./src/style/*"
   },
   "scripts": {
-    "dev": "vp dev",
-    "build": "vp build",
-    "preview": "wrangler dev",
-    "build-preview": "vp build && wrangler dev",
+    "dev": "cf dev",
+    "build": "cf build",
+    "preview": "vp preview",
+    "build-preview": "pnpm run build && pnpm run preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "prepare": "svelte-kit sync || echo ''",
     "sync": "svelte-kit sync",
-    "dry-run": "wrangler deploy --dry-run --outdir dist",
-    "tgen": "wrangler types"
+    "dry-run": "cf deploy --dry-run",
+    "tgen": "cf workers types"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^10.0.0",
