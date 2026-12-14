@@ -30,6 +30,7 @@
     "@types/node": "^26.6.12",
     "cf": "^1.1.0",
     "devalue": "^6.0.4",
+    "kiso.css": "^1.2.5",
     "rehype-parse": "^9.0.1",
     "rehype-remark": "^10.0.1",
     "rehype-sanitize": "^6.0.0",

@@ -1,6 +1,5 @@
-@layer properties, theme, base, components, utilities;
+@layer reset, theme, base, components;
 @import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
-@import 'tailwindcss';
 
 @font-face {
   font-family: 'noto-sans-jp';
@@ -8,81 +7,77 @@
   font-display: swap;
 }
 
-@theme {
-  --default-font-family: 'inter-variable', 'noto-sans-jp', sans-serif;
+@layer theme {
+  :root {
+    --default-font-family: 'inter-variable', 'noto-sans-jp', sans-serif;
 
-  --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
+    --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
 
-  --color-side: light-dark(var(--color-violet-100), var(--color-violet-950));
-  --color-body: canvas;
-  --color-main: canvas;
-  --color-text: canvasText;
-  --color-textinv: canvas;
-  --color-border: light-dark(hsl(0 0 0 / 25%), hsl(0 0 100 / 25%));
-  --color-border-2: light-dark(hsl(0 0 0 / 40%), hsl(0 0 100 / 40%));
-  --color-link: light-dark(var(--color-blue-700), var(--color-blue-400));
-  --color-link-disabled: light-dark(hsl(0 0 0 / 60%), hsl(0 0 100 / 40%));
-  --color-accent: light-dark(var(--color-violet-950), var(--color-violet-100));
-  --color-caution: light-dark(var(--color-red-600), var(--color-yellow-300));
+    --color-side: light-dark(var(--color-violet-100), var(--color-violet-950));
+    --color-body: canvas;
+    --color-main: canvas;
+    --color-text: canvasText;
+    --color-textinv: canvas;
+    --color-border: light-dark(hsl(0 0 0 / 25%), hsl(0 0 100 / 25%));
+    --color-border-2: light-dark(hsl(0 0 0 / 40%), hsl(0 0 100 / 40%));
+    --color-link: light-dark(var(--color-blue-700), var(--color-blue-400));
+    --color-link-disabled: light-dark(hsl(0 0 0 / 60%), hsl(0 0 100 / 40%));
+    --color-accent-l: oklch(25% 0.09 296);
+    --color-accent-d: oklch(95% 0.03 296);
+    --color-accent: light-dark(var(--color-violet-950), var(--color-violet-100));
+    --color-caution: light-dark(var(--color-red-600), var(--color-yellow-300));
 
-  --default-transition-duration: 80ms;
-  --default-transition-timing-function: cubic-bezier(0.25, 0, 0, 1);
-  --ease-in-out-1: cubic-bezier(0.25, 0, 0, 1);
+    --default-transition-duration: 80ms;
+    --default-transition-timing-function: cubic-bezier(0.25, 0, 0, 1);
+    --ease-in-out-1: cubic-bezier(0.25, 0, 0, 1);
 
-  --default-font-feature-settings: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
-  --feature-tnum: var(--default-font-feature-settings), 'tnum';
+    --default-font-feature-settings: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
+    --feature-tnum: var(--default-font-feature-settings), 'tnum';
 
-  --spacing-min-side: 14rem;
-  --spacing-max-main: 72rem;
-  --spacing-paragraph: 0.75rem;
-  --spacing-heading: 2.5rem;
-  --spacing-figure: 2rem;
-  --spacing-gutter: 1rem;
+    --spacing-min-side: 14rem;
+    --spacing-max-main: 72rem;
+    --spacing-paragraph: 0.75rem;
+    --spacing-heading: 2.5rem;
+    --spacing-figure: 2rem;
+    --spacing-gutter: 1rem;
 
-  @keyframes --k-toast {
-    from {
-      opacity: 0;
-      translate: 25px 0;
+    @keyframes --k-toast {
+      from {
+        opacity: 0;
+        translate: 25px 0;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
     }
 
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
+    --animate-toast: --k-toast 300ms var(--ease-in-out-1);
+    --z-toast: calc(infinity);
   }
-
-  --animate-toast: --k-toast 300ms var(--ease-in-out-1);
-  --z-toast: calc(infinity);
-}
-
-@custom-variant any-hover {
-  &:hover {
-    @media (any-hover: hover) {
-      @slot;
-    }
-  }
-}
-
-@custom-variant hover-focus {
-  @media (any-hover: hover) {
-    &:hover {
-      @slot;
-    }
-  }
-
-  &:focus-visible {
-    @slot;
-  }
-}
-
-@utility z-* {
-  z-index: --value(--z-*);
 }
 
 @layer components {
   .btn-theme-1 {
-    @apply text-accent hover-focus:bg-accent/15 transition-colors
-      rounded-full px-5 border border-accent;
+
+    color: var(--color-accent);
+    border-radius: calc(infinity * 1px);
+    padding-inline: 1.25rem;
+    border: solid 1px var(--color-accent);
+    transition-property: background-color, color;
+    transition-duration: 80ms;
+    transition-timing-function: ease-in-out;
+
+    @media (any-hover: hover) {
+      &:hover {
+        background-color: oklch(from var(--color-accent) l c h / 15%);
+      }
+    }
+
+    &:focus-visible {
+      background-color: oklch(from var(--color-accent) l c h / 15%);
+    }
   }
 }
 
@@ -146,11 +141,11 @@
     @apply font-semibold;
   }
 
-  :not(li, ul, ol) > :where(ul, ol) {
+  :not(li, ul, ol)> :where(ul, ol) {
     @apply ps-7;
   }
 
-  :is(li, ul, ol) > :where(ul, ol) {
+  :is(li, ul, ol)> :where(ul, ol) {
     @apply ps-4;
   }
 

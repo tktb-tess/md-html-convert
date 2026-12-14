@@ -17,6 +17,7 @@ export default defineConfig(async (_env) => {
     plugins: [sveltekit(kitConfig), tailwindcss()],
     server: { port: 8000 },
     preview: { port: 8000 },
+    build: { minify: 'oxc' },
     fmt: { singleQuote: true, useTabs: false, tabWidth: 2 },
     lint: {
       options: { typeAware: true, typeCheck: true },
