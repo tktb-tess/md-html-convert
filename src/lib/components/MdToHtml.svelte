@@ -1,16 +1,15 @@
 <script lang="ts">
   import { mdToHtml } from '#lib/remotes/mtoh.remote.ts';
   import { addToast } from '#lib/components/global.svelte.ts';
-  import { RStorage } from '#lib/modules/storage.svelte.ts';
+  import { runeStorage } from '#lib/modules/storage.svelte.ts';
   import * as v from 'valibot';
 
   const name = 'md-to-html';
-  const input = new RStorage('mtoh_input', v.string(), '');
+  const input = runeStorage('mtoh_input', v.string(), '');
   let output = $state('');
 
   const convert = async () => {
-    const item = await input.getItem();
-    const { htmlText } = await mdToHtml(item);
+    const { htmlText } = await mdToHtml(input.current);
     output = htmlText;
   };
 </script>
@@ -20,21 +19,11 @@
 
   <div class="__area-1">
     <label for="{name}-input">Markdown</label>
-    <svelte:boundary>
-      {const item = $derived(await input.getItem())}
-      <textarea
-        id="{name}-input"
-        spellcheck="false"
-        bind:value={() => item, (s) => input.setItem(s)}></textarea>
 
-      {#snippet pending()}
-        <p class="loading">loading...</p>
-      {/snippet}
-
-      {#snippet failed(_e)}
-        <p>Error</p>
-      {/snippet}
-    </svelte:boundary>
+    <textarea
+      id="{name}-input"
+      spellcheck="false"
+      bind:value={input.current}></textarea>
   </div>
 
   <div class="__btns">
@@ -43,7 +32,7 @@
       type="button"
       onclick={async (ev) => {
         ev.preventDefault();
-        await input.setItem('');
+        input.current = '';
       }}
     >
       消去
@@ -116,10 +105,6 @@
 
     .__btn {
       justify-self: safe center;
-    }
-
-    .loading {
-      min-block-size: 200px;
     }
   }
 </style>

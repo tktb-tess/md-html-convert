@@ -1,16 +1,15 @@
 <script lang="ts">
   import { htmlToMd } from '#lib/remotes/htom.remote.ts';
   import { addToast } from '#lib/components/global.svelte.ts';
-  import { RStorage } from '#lib/modules/storage.svelte.ts';
+  import { runeStorage } from '#lib/modules/storage.svelte.ts';
   import * as v from 'valibot';
 
   const name = 'html-to-md';
-  const input = new RStorage('htom_input', v.string(), '');
+  const input = runeStorage('htom_input', v.string(), '');
   let output = $state('');
 
   const convert = async () => {
-    const item = await input.getItem();
-    const { mdText } = await htmlToMd(item);
+    const { mdText } = await htmlToMd(input.current);
     output = mdText;
   };
 </script>
@@ -20,21 +19,10 @@
 
   <div class="__area-1">
     <label for="{name}-input">HTML</label>
-    <svelte:boundary>
-      {const item = $derived(await input.getItem())}
-      <textarea
-        id="{name}-input"
-        spellcheck="false"
-        bind:value={() => item, (s) => input.setItem(s)}></textarea>
-
-      {#snippet pending()}
-        <p class="loading">loading...</p>
-      {/snippet}
-
-      {#snippet failed(_e)}
-        <p>Error</p>
-      {/snippet}
-    </svelte:boundary>
+    <textarea
+      id="{name}-input"
+      spellcheck="false"
+      bind:value={input.current}></textarea>
   </div>
 
   <div class="__btns">
@@ -43,7 +31,7 @@
       class="btn-theme-1 __btn"
       onclick={async (ev) => {
         ev.preventDefault();
-        await input.setItem('');
+        input.current = '';
       }}
     >
       消去
@@ -116,10 +104,6 @@
 
     .__btn {
       justify-self: safe center;
-    }
-
-    .loading {
-      min-block-size: 200px;
     }
   }
 </style>
