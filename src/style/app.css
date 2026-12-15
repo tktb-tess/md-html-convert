@@ -134,5 +134,7 @@
     resize: vertical;
     min-block-size: 200px;
     font-family: monospace;
+    border: solid 1px var(--color-border);
+    border-radius: 0.25rem;
   }
 }

@@ -18,7 +18,7 @@
     "sync": "svelte-kit sync",
     "dry-run": "cf deploy --dry-run",
     "tgen": "cf workers types",
-    "format": "vp fmt"
+    "fmt": "vp fmt"
   },
   "devDependencies": {
     "@standard-schema/spec": "^1.1.0",

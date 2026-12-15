@@ -20,10 +20,7 @@
   <div class="__area-1">
     <label for="{name}-input">Markdown</label>
 
-    <textarea
-      id="{name}-input"
-      spellcheck="false"
-      bind:value={input.current}></textarea>
+    <textarea id="{name}-input" spellcheck="false" bind:value={input.current}></textarea>
   </div>
 
   <div class="__btns">
@@ -53,11 +50,7 @@
 
   <div class="__area-1">
     <label for="{name}-parsed">Parsed HTML</label>
-    <textarea
-      id="{name}-parsed"
-      spellcheck="false"
-      readonly
-      value={output}></textarea>
+    <textarea id="{name}-parsed" spellcheck="false" readonly value={output}></textarea>
   </div>
   <button
     class="btn-theme-1 __btn"

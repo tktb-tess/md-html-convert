@@ -9,8 +9,6 @@
 
   type Mode = 'md-to-html' | 'html-to-md';
   let mode = $state<Mode>('md-to-html');
-
-  $inspect(mode).with(console.log);
 </script>
 
 <svelte:head>
@@ -33,24 +31,12 @@
       <h3 id="select-a-mode">Select a mode</h3>
       <div class="btn-group">
         <label class="btn-theme-1">
-          <input
-            type="radio"
-            name="mode"
-            value="md-to-html"
-            class="sr-only"
-            bind:group={mode}
-          />
+          <input type="radio" name="mode" value="md-to-html" class="sr-only" bind:group={mode} />
           Markdown → HTML
         </label>
 
         <label class="btn-theme-1">
-          <input
-            type="radio"
-            name="mode"
-            value="html-to-md"
-            class="sr-only"
-            bind:group={mode}
-          />
+          <input type="radio" name="mode" value="html-to-md" class="sr-only" bind:group={mode} />
           HTML → Markdown
         </label>
       </div>

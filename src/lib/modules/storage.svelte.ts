@@ -53,10 +53,11 @@ export const runeStorage = <T, TSchema extends StandardSchemaV1<unknown, T>>(
 
   $effect(() => {
     if (!inited) return;
+    const vall = val;
 
     id = setTimeout(async () => {
       try {
-        const encoded = await encode(val);
+        const encoded = await encode(vall);
 
         if (type === 'localStorage') {
           localStorage.setItem(key, encoded);
@@ -75,9 +76,11 @@ export const runeStorage = <T, TSchema extends StandardSchemaV1<unknown, T>>(
     get current(): T {
       return val;
     },
-
     set current(newVal) {
       val = newVal;
+    },
+    update(updateFn: (prev: T) => T) {
+      val = updateFn(val);
     },
   };
 };
@@ -178,8 +181,8 @@ export class RStorage<T, TSchema extends StandardSchemaV1<unknown, T>> {
     return promise;
   }
 
-  async updateItem(updatefn: (prev: T) => T) {
+  async updateItem(updateFn: (prev: T) => T) {
     const prev = await this.getItem();
-    await this.setItem(updatefn(prev));
+    await this.setItem(updateFn(prev));
   }
 }
