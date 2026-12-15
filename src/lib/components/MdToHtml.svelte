@@ -69,28 +69,32 @@
   </button>
 </section>
 
-<style lang="postcss">
-  @reference '#style/app.css';
-
+<style>
   @layer components {
     section {
-      @apply grid gap-4;
+      display: grid;
+      gap: 1rem;
     }
 
     .__area-1 {
-      @apply flex flex-col gap-2 inline-full;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      inline-size: 100%;
     }
 
     textarea {
-      @apply scrollbar-thin;
+      scrollbar-width: thin;
     }
 
     .__btns {
-      @apply flex justify-center-safe gap-4;
+      display: flex;
+      justify-content: safe center;
+      gap: 1rem;
     }
 
     .__btn {
-      @apply justify-self-center-safe;
+      justify-content: safe center;
     }
   }
 </style>

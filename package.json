@@ -13,11 +13,12 @@
     "build": "cf build",
     "preview": "vp preview",
     "build-preview": "pnpm run build && pnpm run preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && vp check",
     "prepare": "svelte-kit sync || echo ''",
     "sync": "svelte-kit sync",
     "dry-run": "cf deploy --dry-run",
-    "tgen": "cf workers types"
+    "tgen": "cf workers types",
+    "format": "vp fmt"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^10.0.0",

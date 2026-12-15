@@ -1,38 +1,30 @@
 @layer reset, theme, base, components;
-@import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
-
-@font-face {
-  font-family: 'noto-sans-jp';
-  src: local('Noto Sans JP'), local('Noto Sans CJK JP');
-  font-display: swap;
-}
+@import './font.css';
+@import './reset.css' layer(reset);
 
 @layer theme {
   :root {
-    --default-font-family: 'inter-variable', 'noto-sans-jp', sans-serif;
+    --font-sans: 'inter-variable', 'noto-sans-jp', sans-serif;
 
-    --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
-
-    --color-side: light-dark(var(--color-violet-100), var(--color-violet-950));
-    --color-body: canvas;
-    --color-main: canvas;
-    --color-text: canvasText;
-    --color-textinv: canvas;
+    --color-accent-l: oklch(25% 0.09 296);
+    --color-accent-d: oklch(90% 0.05 296);
+    --color-accent: light-dark(var(--color-accent-l), var(--color-accent-d));
+    --color-side-l: oklch(95% 0.03 296);
+    --color-side-d: oklch(17.5% 0.035 296);
+    --color-side: light-dark(var(--color-side-l), var(--color-side-d));
     --color-border: light-dark(hsl(0 0 0 / 25%), hsl(0 0 100 / 25%));
     --color-border-2: light-dark(hsl(0 0 0 / 40%), hsl(0 0 100 / 40%));
-    --color-link: light-dark(var(--color-blue-700), var(--color-blue-400));
+    --color-link-l: oklch(57.21% 0.23 260);
+    --color-link-d: oklch(80.85% 0.271 142.01);
+    --color-link: light-dark(var(--color-link-l), var(--color-link-d));
     --color-link-disabled: light-dark(hsl(0 0 0 / 60%), hsl(0 0 100 / 40%));
-    --color-accent-l: oklch(25% 0.09 296);
-    --color-accent-d: oklch(95% 0.03 296);
-    --color-accent: light-dark(var(--color-violet-950), var(--color-violet-100));
-    --color-caution: light-dark(var(--color-red-600), var(--color-yellow-300));
+    --color-caution: light-dark(red, oklch(93% 0.2025 109.77));
 
-    --default-transition-duration: 80ms;
-    --default-transition-timing-function: cubic-bezier(0.25, 0, 0, 1);
-    --ease-in-out-1: cubic-bezier(0.25, 0, 0, 1);
+    --transition-dur-1: 80ms;
+    --transition-tf-1: cubic-bezier(0.25, 0, 0, 1);
 
-    --default-font-feature-settings: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
-    --feature-tnum: var(--default-font-feature-settings), 'tnum';
+    --font-feature: 'calt', 'cv01', 'cv05', 'cv08', 'cv10', 'cv07', 'ss03';
+    --feature-tnum: var(--font-feature), 'tnum';
 
     --spacing-min-side: 14rem;
     --spacing-max-main: 72rem;
@@ -41,54 +33,61 @@
     --spacing-figure: 2rem;
     --spacing-gutter: 1rem;
 
-    @keyframes --k-toast {
-      from {
-        opacity: 0;
-        translate: 25px 0;
-      }
-
-      to {
-        opacity: 1;
-        translate: 0 0;
-      }
-    }
-
-    --animate-toast: --k-toast 300ms var(--ease-in-out-1);
-    --z-toast: calc(infinity);
+    --size-h1: 2.5rem;
+    --size-h2: 1.875rem;
+    --size-h3: 1.5rem;
+    --size-h4: 1.25rem;
+    --size-h5: 1.125rem;
+    --size-h6: 1.1rem;
   }
 }
 
 @layer components {
   .btn-theme-1 {
-
     color: var(--color-accent);
     border-radius: calc(infinity * 1px);
     padding-inline: 1.25rem;
     border: solid 1px var(--color-accent);
     transition-property: background-color, color;
-    transition-duration: 80ms;
-    transition-timing-function: ease-in-out;
+    transition-duration: var(--transition-dur-1);
+    transition-timing-function: var(--transition-tf-1);
+    --_hover-color: oklch(from var(--color-accent) l c h / 15%);
 
     @media (any-hover: hover) {
       &:hover {
-        background-color: oklch(from var(--color-accent) l c h / 15%);
+        background-color: var(--_hover-color);
       }
     }
 
     &:focus-visible {
-      background-color: oklch(from var(--color-accent) l c h / 15%);
+      background-color: var(--_hover-color);
     }
+  }
+
+  .sr-only {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    block-size: 1px !important;
+    inline-size: 1px !important;
+    overflow: clip !important;
+    margin: -1px !important;
+    clip-path: inset(50%) !important;
+    white-space: no-wrap !important;
   }
 }
 
 @layer base {
   html {
-    -webkit-tap-highlight-color: revert;
-    line-break: strict;
-    scrollbar-gutter: stable;
-    text-spacing-trim: trim-start;
-    text-autospace: normal;
-    @apply wrap-anywhere scheme-light-dark max-sm:text-sm;
+    color-scheme: light dark;
+
+    &[data-color-scheme='light'] {
+      color-scheme: light;
+    }
+
+    &[data-color-scheme='dark'] {
+      color-scheme: dark;
+    }
   }
 
   [lang] {
@@ -102,70 +101,27 @@
     }
   }
 
-  body {
-    @apply flow-root bg-body text-text;
-  }
-
   h1 {
-    @apply text-4xl font-extralight;
+    font-size: var(--size-h1);
   }
 
   h2 {
-    @apply text-3xl;
+    font-size: var(--size-h2);
   }
 
   h3 {
-    @apply text-2xl;
+    font-size: var(--size-h3);
   }
 
   h4 {
-    @apply text-xl;
+    font-size: var(--size-h4);
   }
 
-  h5,
+  h5 {
+    font-size: var(--size-h5);
+  }
+
   h6 {
-    @apply text-lg;
-  }
-
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-normal;
-  }
-
-  b,
-  strong,
-  th {
-    @apply font-semibold;
-  }
-
-  :not(li, ul, ol)> :where(ul, ol) {
-    @apply ps-7;
-  }
-
-  :is(li, ul, ol)> :where(ul, ol) {
-    @apply ps-4;
-  }
-
-  textarea,
-  pre,
-  code,
-  input:where(:not([type]), [type='text']) {
-    @apply font-mono;
-  }
-
-  textarea,
-  input:where(:not([type]), [type='text']) {
-    @apply border border-border rounded p-1;
-  }
-
-  textarea {
-    @apply block-60 resize-none;
-  }
-
-  button {
-    @apply cursor-pointer;
+    font-size: var(--size-h6);
   }
 }

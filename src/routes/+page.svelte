@@ -30,26 +30,27 @@
     <section class="__select-mode" aria-labelledby="select-a-mode">
       <h3 id="select-a-mode">Select a mode</h3>
       <div class="btn-group">
-        <div class="btn-item">
+        <label class="btn-theme-1">
           <input
-            id="mode-mtoh"
             type="radio"
             name="mode"
             value="md-to-html"
+            class="sr-only"
             bind:group={mode}
           />
-          <label for="mode-mtoh" class="btn-theme-1">Markdown → HTML</label>
-        </div>
-        <div class="btn-item">
+          Markdown → HTML
+        </label>
+
+        <label class="btn-theme-1">
           <input
-            id="mode-htom"
             type="radio"
             name="mode"
             value="html-to-md"
+            class="sr-only"
             bind:group={mode}
           />
-          <label for="mode-htom" class="btn-theme-1">HTML → Markdown</label>
-        </div>
+          HTML → Markdown
+        </label>
       </div>
     </section>
     {#if mode === 'md-to-html'}
@@ -59,78 +60,113 @@
     {/if}
   </main>
   <aside class="r-side"></aside>
+  <footer></footer>
 </div>
 
-<style lang="postcss">
-  @reference '#style/app.css';
-
+<style>
   @layer components {
     .__container {
-      @apply max-lg:flow-root lg:grid;
+      display: flow-root;
+
+      @media (width >= 80rem) {
+        display: grid;
+      }
 
       grid-template-areas:
         'h h h'
-        'l m r';
+        'l m r'
+        'f f f';
 
       grid-template-columns:
         minmax(min(var(--spacing-min-side), 50%), 1fr)
         minmax(0, var(--spacing-max-main))
         minmax(min(var(--spacing-min-side), 50%), 1fr);
 
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto 1fr auto;
     }
 
     header {
       grid-area: h;
-      @apply flow-root bg-side;
+      display: flow-root;
+      background-color: var(--color-side);
     }
 
     main {
       grid-area: m;
-      @apply grid gap-8 py-8 bg-main px-gutter min-block-lvh text-center;
+      display: grid;
+      gap: 1.5rem;
+      padding-block: 2rem;
+      background: canvas;
+      padding-inline: var(--spacing-gutter);
+      text-align: center;
     }
 
     .l-side {
       grid-area: l;
-      @apply flow-root bg-side;
     }
 
     .r-side {
       grid-area: r;
-      @apply flow-root bg-side;
+    }
+
+    .l-side,
+    .r-side {
+      display: none;
+
+      @media (width >= 80rem) {
+        display: flow-root;
+      }
+
+      background-color: var(--color-side);
+    }
+
+    footer {
+      grid-area: f;
+      display: flow-root;
     }
 
     .__title {
-      @apply flex flex-col gap-2 text-center
-        *:max-inline-full text-balance my-8;
-    }
+      display: grid;
+      gap: 0.5rem;
+      text-align: center;
+      grid-template-columns: auto;
+      justify-items: safe center;
+      text-wrap: balance;
+      margin-block: 2rem;
 
-    .btn-group {
-      @apply flex justify-center gap-4 flex-wrap;
-    }
-
-    .btn-item {
-      @apply block;
-
-      > input {
-        @apply appearance-none sr-only;
-      }
-
-      > label {
-        @apply block cursor-pointer;
-      }
-
-      > input:checked + label {
-        @apply bg-accent text-textinv;
-      }
-
-      > input:focus-visible + label {
-        @apply outline outline-text;
+      > h1 {
+        font-weight: 250;
       }
     }
 
     .__select-mode {
-      @apply flex flex-col gap-4;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: safe center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-group > label {
+      display: block;
+      cursor: pointer;
+
+      > input {
+        appearance: none;
+      }
+
+      &:has(> input:checked) {
+        background-color: var(--color-accent);
+        color: canvas;
+      }
+
+      &:has(> input:focus-visible) {
+        outline: solid 1px canvastext;
+      }
     }
   }
 </style>

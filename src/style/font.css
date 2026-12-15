@@ -1,0 +1,6 @@
+@import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
+@font-face {
+  font-family: 'noto-sans-jp';
+  src: local('Noto Sans JP'), local('Noto Sans CJK JP');
+  font-display: swap;
+}

@@ -5,24 +5,7 @@
 {#if toasts.size > 0}
   <div class="__toast-root">
     {#each toasts as [key, toast] (key)}
-      <div
-        class="__toast-elem {(() => {
-          switch (toast.type) {
-            case 'info': {
-              return 'bg-blue-600';
-            }
-            case 'warning': {
-              return 'bg-red-600';
-            }
-            case 'caution': {
-              return 'bg-yellow-600';
-            }
-            case 'ok': {
-              return 'bg-green-600';
-            }
-          }
-        })()}"
-      >
+      <div data-type={toast.type} class="__toast-elem">
         <p>{toast.text}</p>
         <button
           aria-label="通知を閉じる"
@@ -31,43 +14,93 @@
             ev.preventDefault();
             dismissToast(key);
           }}
-        >
-        </button>
+        ></button>
       </div>
     {/each}
   </div>
 {/if}
 
-<style lang="postcss">
-  @reference '#style/app.css';
-
+<style>
   @layer components {
+    @keyframes --k-toast {
+      from {
+        opacity: 0;
+        translate: 25px 0;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
     .__toast-root {
-      @apply fixed z-toast inset-0 grid gap-2 pbe-4 pe-4 place-content-end-safe
-        pointer-events-none;
+      position: fixed;
+      z-index: calc(infinity);
+      inset: 0;
+      display: grid;
+      gap: 0.5rem;
+      padding-block-end: 1rem;
+      padding-inline-end: 1rem;
+      place-content: safe end;
+      pointer-events: none;
     }
 
     .__toast-elem {
-      @apply grid gap-2 p-4 inline-80 max-inline-lvw animate-toast
-        pointer-events-auto bg-main rounded leading-none border text-white;
       grid-template-columns: auto 1rem;
+      display: grid;
+      gap: 0.5rem;
+      padding: 1rem;
+      inline-size: 20rem;
+      max-inline-size: 100lvi;
+      animation: --k-toast 300ms var(--transition-tf-1);
+      pointer-events: auto;
+      border-radius: 1rem;
+      line-height: 1;
+      border: solid 1px;
+      color: white;
+
+      --color-info: oklch(54.6% 0.245 262.881);
+      --color-warning: oklch(79.5% 0.184 86.047);
+      --color-caution: oklch(57.7% 0.245 27.325);
+      --color-ok: oklch(62.7% 0.194 149.214);
+
+      &[data-type='info'] {
+        color: var(--color-info);
+      }
+
+      &[data-type='warning'] {
+        color: var(--color-warning);
+      }
+
+      &[data-type='caution'] {
+        color: var(--color-caution);
+      }
+
+      &[data-type='ok'] {
+        color: var(--color-ok);
+      }
     }
 
     .__dismiss-btn {
-      @apply grid place-content-center;
+      display: grid;
+      place-content: safe center;
 
       &::before,
       &::after {
         content: '';
-        @apply col-span-full row-span-full inline-4 border-b-2 border-current;
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
+        inline-size: 1rem;
+        border-block-end: solid 2px currentColor;
       }
 
       &::before {
-        @apply rotate-45;
+        rotate: 45deg;
       }
 
       &::after {
-        @apply -rotate-45;
+        rotate: -45deg;
       }
     }
   }
