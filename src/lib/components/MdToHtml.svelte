@@ -1,14 +1,16 @@
 <script lang="ts">
   import { mdToHtml } from '#lib/remotes/mtoh.remote.ts';
   import { addToast } from '#lib/components/global.svelte.ts';
-  import { runeStorage } from '#lib/modules/storage.svelte.ts';
+  import { RStorage } from '#lib/modules/storage.svelte.ts';
+  import * as v from 'valibot';
 
   const name = 'md-to-html';
-  const input = runeStorage('', 'mtoh_input');
+  const input = new RStorage('mtoh_input', v.string(), '');
   let output = $state('');
 
   const convert = async () => {
-    const { htmlText } = await mdToHtml(input.current);
+    const item = await input.getItem();
+    const { htmlText } = await mdToHtml(item);
     output = htmlText;
   };
 </script>
@@ -18,16 +20,30 @@
 
   <div class="__area-1">
     <label for="{name}-input">Markdown</label>
-    <textarea id="{name}-input" bind:value={input.current}></textarea>
+    <svelte:boundary>
+      {const item = $derived(await input.getItem())}
+      <textarea
+        id="{name}-input"
+        spellcheck="false"
+        bind:value={() => item, (s) => input.setItem(s)}></textarea>
+
+      {#snippet pending()}
+        <p class="loading">loading...</p>
+      {/snippet}
+
+      {#snippet failed(_e)}
+        <p>Error</p>
+      {/snippet}
+    </svelte:boundary>
   </div>
 
   <div class="__btns">
     <button
       class="btn-theme-1 __btn"
       type="button"
-      onclick={(ev) => {
+      onclick={async (ev) => {
         ev.preventDefault();
-        input.current = '';
+        await input.setItem('');
       }}
     >
       消去
@@ -48,7 +64,11 @@
 
   <div class="__area-1">
     <label for="{name}-parsed">Parsed HTML</label>
-    <textarea id="{name}-parsed" readonly value={output}></textarea>
+    <textarea
+      id="{name}-parsed"
+      spellcheck="false"
+      readonly
+      value={output}></textarea>
   </div>
   <button
     class="btn-theme-1 __btn"
@@ -57,7 +77,7 @@
       ev.preventDefault();
 
       navigator.clipboard.writeText(output).then(
-        () => addToast('Successfully copied!', 3000, 'info'),
+        () => addToast('Successfully copied!', 99999, 'info'),
         (e) => {
           console.error(e);
           addToast('Failed to copy', 3000, 'warning');
@@ -85,6 +105,7 @@
 
     textarea {
       scrollbar-width: thin;
+      text-align: start;
     }
 
     .__btns {
@@ -94,7 +115,11 @@
     }
 
     .__btn {
-      justify-content: safe center;
+      justify-self: safe center;
+    }
+
+    .loading {
+      min-block-size: 200px;
     }
   }
 </style>

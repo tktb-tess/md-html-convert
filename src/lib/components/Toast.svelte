@@ -55,10 +55,10 @@
       max-inline-size: 100lvi;
       animation: --k-toast 300ms var(--transition-tf-1);
       pointer-events: auto;
-      border-radius: 1rem;
+      border-radius: 0.25rem;
       line-height: 1;
       border: solid 1px;
-      color: white;
+      background-color: canvas;
 
       --color-info: oklch(54.6% 0.245 262.881);
       --color-warning: oklch(79.5% 0.184 86.047);
@@ -85,6 +85,8 @@
     .__dismiss-btn {
       display: grid;
       place-content: safe center;
+      border: none;
+      padding: 0;
 
       &::before,
       &::after {

@@ -9,6 +9,8 @@
 
   type Mode = 'md-to-html' | 'html-to-md';
   let mode = $state<Mode>('md-to-html');
+
+  $inspect(mode).with(console.log);
 </script>
 
 <svelte:head>
@@ -99,6 +101,8 @@
       background: canvas;
       padding-inline: var(--spacing-gutter);
       text-align: center;
+      min-block-size: 100lvb;
+      align-content: start;
     }
 
     .l-side {
@@ -154,6 +158,7 @@
     .btn-group > label {
       display: block;
       cursor: pointer;
+      position: relative;
 
       > input {
         appearance: none;

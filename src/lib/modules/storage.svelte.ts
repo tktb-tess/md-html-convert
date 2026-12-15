@@ -1,75 +1,122 @@
 import * as D from 'devalue';
-import { compressString, decompressString } from '@tktb-tess/util-fns/compression';
-import { onMount } from 'svelte';
+import { browser } from '$app/env';
+import { createSubscriber } from 'svelte/reactivity';
+import { on } from 'svelte/events';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 
 export type StorageType = 'localStorage' | 'sessionStorage';
 
-export const runeStorage = <T>(
-  initValue: T,
-  key: string,
-  type: StorageType = 'localStorage',
-): {
-  current: T;
-  update: (f: (old: T) => T) => void;
-} => {
-  let val = $state(initValue);
-  let inited = $state(false);
-  let id: ReturnType<typeof setTimeout> | undefined;
+const encode = async (data: unknown): Promise<string> => {
+  const strm = new Blob([D.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bin = await new Response(strm).bytes();
+  return bin.toBase64({ alphabet: 'base64url', omitPadding: true });
+};
 
-  onMount(async () => {
-    try {
-      let v: string | null;
+const decode = async (encoded: string): Promise<unknown> => {
+  const bin = Uint8Array.fromBase64(encoded, { alphabet: 'base64url' });
+  const strm = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const s = await new Response(strm).text();
+  return D.parse(s);
+};
 
-      if (type === 'localStorage') {
-        v = localStorage.getItem(key);
-      } else {
-        v = sessionStorage.getItem(key);
-      }
+export class RStorage<T, TSchema extends StandardSchemaV1<unknown, T>> {
+  readonly #fallback: T;
+  readonly schema: TSchema;
+  readonly key: string;
+  readonly #subscribe: () => void;
+  readonly type: StorageType;
 
-      if (v != null) {
-        val = D.parse(await decompressString(v)) as T;
-      }
-    } catch (e) {
-      console.error(e);
-      console.error('failed to get item');
-    } finally {
-      inited = true;
-    }
-  });
+  constructor(key: string, schema: TSchema, fallback: T, type: StorageType = 'localStorage') {
+    this.key = key;
+    this.schema = schema;
+    this.#fallback = fallback;
+    this.type = type;
 
-  $effect(() => {
-    if (!inited) return;
-    const _val = val;
+    this.#subscribe = createSubscriber((update) => {
+      const off = on(window, this.#eventName, update);
+      return off;
+    });
+  }
 
-    id = setTimeout(async () => {
+  get #eventName(): string {
+    return `x-change-${this.type}-${this.key}`;
+  }
+
+  getItem(): Promise<T> {
+    this.#subscribe();
+
+    const { promise, resolve } = Promise.withResolvers<T>();
+
+    setTimeout(async () => {
       try {
-        const com = await compressString(D.stringify(_val));
-
-        if (type === 'localStorage') {
-          localStorage.setItem(key, com);
-        } else {
-          sessionStorage.setItem(key, com);
+        if (!browser) {
+          resolve(this.#fallback);
+          return;
         }
+
+        let va: string | null;
+
+        if (this.type === 'localStorage') {
+          va = localStorage.getItem(this.key);
+        } else {
+          va = sessionStorage.getItem(this.key);
+        }
+
+        if (va == null) {
+          resolve(this.#fallback);
+          return;
+        }
+
+        const c = await decode(va);
+        const parsed = await this.schema['~standard'].validate(c);
+
+        if (parsed.issues) {
+          console.error(parsed.issues);
+          resolve(this.#fallback);
+          return;
+        }
+
+        resolve(parsed.value);
       } catch (e) {
         console.error(e);
-        console.error('failed to set item');
-      } finally {
-        id = undefined;
+        resolve(this.#fallback);
       }
-    }, 100);
+    }, 0);
 
-    return () => clearTimeout(id);
-  });
+    return promise;
+  }
 
-  return {
-    get current(): T {
-      return val;
-    },
-    set current(newVal) {
-      val = newVal;
-    },
-    update(f) {
-      val = f(val);
-    },
-  };
-};
+  setItem(val: T) {
+    const { promise, resolve } = Promise.withResolvers<void>();
+
+    setTimeout(async () => {
+      try {
+        if (!browser) {
+          resolve();
+          return;
+        }
+
+        const com = await encode(val);
+
+        if (this.type === 'localStorage') {
+          localStorage.setItem(this.key, com);
+        } else {
+          sessionStorage.setItem(this.key, com);
+        }
+
+        window.dispatchEvent(new Event(this.#eventName));
+        resolve();
+      } catch (e) {
+        console.error(e);
+        resolve();
+      }
+    }, 0);
+
+    return promise;
+  }
+
+  async updateItem(updatefn: (prev: T) => T) {
+    const prev = await this.getItem();
+    await this.setItem(updatefn(prev));
+  }
+}

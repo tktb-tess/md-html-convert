@@ -101,6 +101,11 @@
     }
   }
 
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+
   h1 {
     font-size: var(--size-h1);
   }
@@ -123,5 +128,11 @@
 
   h6 {
     font-size: var(--size-h6);
+  }
+
+  textarea {
+    resize: vertical;
+    min-block-size: 200px;
+    font-family: monospace;
   }
 }
