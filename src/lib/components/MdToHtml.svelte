@@ -66,7 +66,7 @@
       ev.preventDefault();
 
       navigator.clipboard.writeText(output).then(
-        () => addToast('Successfully copied!', 99999, 'info'),
+        () => addToast('Successfully copied!', 3000, 'info'),
         (e) => {
           console.error(e);
           addToast('Failed to copy', 3000, 'warning');
