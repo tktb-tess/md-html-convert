@@ -12,7 +12,7 @@ export interface Toast {
 const __TOAST_ID = Symbol('toast-id');
 
 export type ID = string & {
-  readonly [__TOAST_ID]: unknown;
+  readonly [__TOAST_ID]: typeof __TOAST_ID;
 };
 
 const getId = () => crypto.randomUUID() as ID;

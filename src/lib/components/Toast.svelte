@@ -57,8 +57,7 @@
       pointer-events: auto;
       border-radius: 0.25rem;
       line-height: 1;
-      border: solid 1px;
-      background-color: canvas;
+      color: canvas;
 
       --color-info: oklch(54.6% 0.245 262.881);
       --color-warning: oklch(79.5% 0.184 86.047);
@@ -66,19 +65,19 @@
       --color-ok: oklch(62.7% 0.194 149.214);
 
       &[data-type='info'] {
-        color: var(--color-info);
+        background-color: var(--color-info);
       }
 
       &[data-type='warning'] {
-        color: var(--color-warning);
+        background-color: var(--color-warning);
       }
 
       &[data-type='caution'] {
-        color: var(--color-caution);
+        background-color: var(--color-caution);
       }
 
       &[data-type='ok'] {
-        color: var(--color-ok);
+        background-color: var(--color-ok);
       }
     }
 
