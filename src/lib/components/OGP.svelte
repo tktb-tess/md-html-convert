@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BASE_URL } from '#lib/modules/const.ts';
+  import { BASE_URL } from '$app/env/public';
   import { asset } from '$app/paths';
 
   interface Props {
@@ -10,7 +10,6 @@
 
   const { title, path, description = title }: Props = $props();
   const pageURL = $derived(new URL(path, BASE_URL).href);
-  const linkCardURL = new URL(asset('link_card.png'), BASE_URL).href;
 </script>
 
 <svelte:head>
@@ -20,9 +19,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content={pageURL} />
   <meta property="og:site_name" content={title} />
-  <meta property="og:image" content={linkCardURL} />
+  <meta property="og:image" content={asset('link_card.png')} />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={linkCardURL} />
+  <meta name="twitter:image" content={asset('link_card.png')} />
 </svelte:head>

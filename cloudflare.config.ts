@@ -1,4 +1,4 @@
-import { defineConfig } from 'cf/config';
+import { defineConfig, bindings } from 'cf/config';
 
 export default defineConfig({
   worker: {
@@ -11,6 +11,11 @@ export default defineConfig({
     observability: {
       logs: { enabled: true },
       issues: { enabled: true },
+    },
+    env: {
+      APP_NAME: bindings.text('HTML ⇄ Markdown'),
+      APP_NAME_SUB: bindings.text('HTMLとMarkdownの変換'),
+      BASE_URL: bindings.text('https://md-html-convert.tktb-tess.dev'),
     },
   },
 });

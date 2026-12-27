@@ -5,6 +5,7 @@ import cloudflare from '@sveltejs/adapter-cloudflare';
 export default defineConfig(async (_env) => {
   const kitPlugin = sveltekit({
     adapter: cloudflare(),
+    paths: { origin: 'https://md-html-convert.tktb-tess.dev' },
     compilerOptions: {
       runes: (o) => (o.filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
       experimental: { async: true },
